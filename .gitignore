@@ -87,5 +87,11 @@ src-tauri/gen/android/key.properties
 
 
 
-# Local planning docs
-docs/
+# Local build configuration and signing material
+.gradle/
+local.properties
+key.properties
+*.jks
+*.p12
+*.pfx
+*.log

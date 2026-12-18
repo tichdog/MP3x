@@ -1663,6 +1663,7 @@ pub fn run() {
                     commands::parse_genius_lyrics_json_cmd,
                     // Metadata commands
                     commands::download_and_save_audio,
+                    commands::edit_track_tags,
                     commands::update_track_after_download,
                     commands::update_local_src,
                     commands::update_track_cover_url,
@@ -1972,6 +1973,7 @@ pub fn run() {
                     commands::parse_genius_lyrics_json_cmd,
                     // Metadata commands
                     commands::download_and_save_audio,
+                    commands::edit_track_tags,
                     commands::update_track_after_download,
                     commands::update_local_src,
                     commands::update_track_cover_url,

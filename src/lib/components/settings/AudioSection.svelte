@@ -54,8 +54,8 @@
     !exclusiveError &&
     !(telemetry && !telemetry.exclusive_active && !telemetry.exclusive_suspended);
   $: exclusiveDescription = exclusiveUnsupported
-    ? (exclusiveCapability?.reason ?? 'Not supported on this platform.')
-    : 'Exclusive device access, no DSP, no resample. Disables EQ, limiter, ReplayGain, crossfade and automix while active; software volume still applies. Other apps cannot use the device.';
+    ? $_('settings.exclusiveUnsupported')
+    : $_('settings.exclusiveDesc');
 
   async function refreshTelemetry() {
     if (outputDeviceDisabled) return;
@@ -72,7 +72,7 @@
     exclusiveError = null;
     const ok = await appSettings.setExclusiveMode(enabled);
     if (!ok) {
-      exclusiveError = 'The output device refused exclusive access. Output stays shared.';
+      exclusiveError = $_('settings.exclusiveError');
     }
     await refreshTelemetry();
     exclusiveBusy = false;
@@ -318,15 +318,15 @@
     <!-- 2b. Exclusive DAC Mode -->
     <SettingRow
       id="setting-exclusive-mode"
-      label="Exclusive DAC Mode"
+      label={$_('settings.exclusiveMode')}
       description={exclusiveDescription}
       disabled={exclusiveDisabled}
-      disabledReason={outputDeviceDisabled ? 'Requires Native or Rodio driver' : exclusiveCapability?.reason ?? undefined}
+      disabledReason={outputDeviceDisabled ? $_('settings.exclusiveRequiresNative') : exclusiveUnsupported ? $_('settings.exclusiveUnsupported') : undefined}
     >
       <div class="exclusive-control">
         <SettingToggle
           checked={$appSettings.exclusiveMode}
-          label="Toggle Exclusive DAC Mode"
+          label={$_('settings.exclusiveMode')}
           disabled={exclusiveDisabled}
           on:change={(e) => handleToggleExclusive(e.detail)}
         />

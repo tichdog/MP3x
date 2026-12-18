@@ -377,17 +377,6 @@
         </div>
       </div>
 
-      <div class="settings-footer-link-row">
-        <span>{$_('settings.runOwnServer', { default: 'Run your own Audion Server' })}</span>
-        <a
-          href="https://github.com/dupitydumb/audion-server-docker"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>{$_('settings.dockerSetupGuide')}</span>
-          <Icon name="external-link" size={13} />
-        </a>
-      </div>
     {/if}
   </div>
 </section>

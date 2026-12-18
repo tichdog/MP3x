@@ -45,6 +45,7 @@
     import { customArtworks } from "$lib/stores/customArtwork";
     import { uiSlotManager } from "$lib/plugins/ui-slots";
     import { pluginDrawerOpen } from "$lib/stores/plugin-drawer";
+    import { equalizer } from "$lib/stores/equalizer";
     import { goToArtistDetail, goToAlbumDetail } from "$lib/stores/view";
     import { isMobile } from "$lib/stores/mobile";
     import { albums } from "$lib/stores/library";
@@ -843,6 +844,16 @@
                 >
                     <Icon name="plugin" size={18} />
                 </button>
+                <button
+                    class="icon-btn"
+                    class:active={$equalizer.enabled}
+                    aria-label={$_('settings.equalizer')}
+                    aria-pressed={$equalizer.enabled}
+                    on:click={() => equalizer.setEnabled(!$equalizer.enabled)}
+                    title={$_('settings.equalizer')}
+                >
+                    <Icon name="sliders" size={18} />
+                </button>
             </div>
 
             <div class="volume-controls-main">
@@ -1048,6 +1059,16 @@
 
                         <button
                             class="overflow-menu-item"
+                            class:active={$equalizer.enabled}
+                            aria-pressed={$equalizer.enabled}
+                            on:click={() => { equalizer.setEnabled(!$equalizer.enabled); showOverflowMenu = false; }}
+                        >
+                            <Icon name="sliders" size={16} />
+                            <span>{$_('settings.equalizer')}</span>
+                        </button>
+
+                        <button
+                            class="overflow-menu-item"
                             class:active={showDevicePicker || !!$appSettings.outputDevice}
                             on:click={(e) => { toggleDevicePicker(e); showOverflowMenu = false; }}
                         >
@@ -1113,12 +1134,9 @@
         box-sizing: border-box;
         height: var(--player-height);
         background-color: var(--player-bg, var(--bg-elevated));
-        background: color-mix(in srgb, var(--player-bg, var(--bg-elevated)) 90%, transparent);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
         transition: background-color var(--transition-slow, 400ms ease), color var(--transition-slow, 400ms ease);
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+        border-top: 1px solid var(--border-color);
+        box-shadow: none;
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.7fr) minmax(0, 1.15fr);
         align-items: center;

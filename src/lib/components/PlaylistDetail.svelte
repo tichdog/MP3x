@@ -958,11 +958,7 @@
         display: flex;
         gap: var(--spacing-lg);
         padding: calc(56px + var(--spacing-md)) var(--spacing-lg) var(--spacing-lg);
-        background: linear-gradient(
-            180deg,
-            var(--bg-surface) 0%,
-            var(--bg-base) 100%
-        );
+        background: var(--bg-base);
         position: relative;
         flex-shrink: 0;
     }
@@ -986,7 +982,7 @@
         background-color: var(--bg-surface);
         border: 1px solid var(--border-color);
         border-radius: var(--radius-md);
-        box-shadow: var(--shadow-lg);
+        box-shadow: none;
         padding: var(--spacing-xs) 0;
         display: flex;
         flex-direction: column;
@@ -1044,7 +1040,7 @@
         justify-content: center;
         flex-shrink: 0;
         color: var(--text-subdued);
-        box-shadow: var(--shadow-lg);
+        box-shadow: none;
         position: relative;
         overflow: hidden;
         cursor: pointer;
@@ -1164,13 +1160,13 @@
     .playlist-type {
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
-        text-transform: uppercase;
+        text-transform: none;
         color: var(--text-primary);
     }
 
     .playlist-title {
         font-size: 3rem;
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-semibold);
         line-height: 1.1;
         margin: var(--spacing-sm) 0;
         color: var(--text-primary);

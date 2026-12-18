@@ -913,12 +913,7 @@
         display: flex;
         gap: var(--spacing-lg);
         padding: calc(56px + var(--spacing-md)) var(--spacing-lg) var(--spacing-lg);
-        background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--hero-accent-color, var(--bg-surface)) 74%, var(--bg-surface) 26%) 0%,
-            color-mix(in srgb, var(--hero-accent-color, var(--bg-surface)) 36%, var(--bg-base) 64%) 58%,
-            var(--bg-base) 100%
-        );
+        background: var(--bg-base);
         overflow: hidden;
         transition: background 0.4s ease;
         flex-shrink: 0;
@@ -1243,16 +1238,12 @@
         width: 200px;
         height: 200px;
         border-radius: var(--radius-full);
-        background: linear-gradient(
-            135deg,
-            var(--accent-primary) 0%,
-            #1a1a1a 100%
-        );
+        background: var(--bg-surface);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        box-shadow: var(--shadow-lg);
+        box-shadow: none;
     }
 
     .artist-initial {
@@ -1280,13 +1271,13 @@
     .artist-type {
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
-        text-transform: uppercase;
+        text-transform: none;
         color: var(--text-primary);
     }
 
     .artist-name {
         font-size: 3rem;
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-semibold);
         line-height: 1.1;
         margin: var(--spacing-sm) 0;
         color: var(--text-primary);
@@ -1416,7 +1407,7 @@
     .about-heading {
         font-size: 0.7rem;
         font-weight: var(--font-weight-bold);
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 2px;
         color: var(--text-subdued);
         margin: 0;
@@ -1475,7 +1466,7 @@
     .mb-attribution {
         font-size: 0.65rem;
         color: var(--text-subdued);
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 1px;
         opacity: 0.5;
         margin: 0;

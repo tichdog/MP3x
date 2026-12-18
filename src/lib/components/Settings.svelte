@@ -953,7 +953,7 @@
       tab: "about",
       tabLabel: "About",
       title: "About Audion & Updates",
-      subtitle: "Version info, credits, release notes, and OTA update checks",
+      subtitle: "Version info, release notes, and OTA update checks",
       keywords: [
         "about",
         "version",
@@ -967,31 +967,10 @@
       ],
     },
     {
-      sectionId: "about",
-      targetElementId: "setting-support-audion",
-      tab: "about",
-      tabLabel: "About",
-      title: "Support Audion & Community Links",
-      subtitle:
-        "Ko-fi, Patreon, Discord server, Resonate playlists, and GitHub",
-      keywords: [
-        "support",
-        "donate",
-        "patreon",
-        "pro",
-        "kofi",
-        "ko-fi",
-        "discord",
-        "resonate",
-        "community",
-        "github",
-        "issues",
-      ],
-    },
-    {
       sectionId: "logs",
       targetElementId: "logs-heading",
       tab: "logs",
+      tabLabel: "Logs",
       title: "Developer Logs",
       subtitle: "Console output, errors & backend diagnostics",
       keywords: [
@@ -1350,7 +1329,7 @@
                       <Icon name={tab.icon} size={16} />
                     </div>
                     <div class="mobile-category-info">
-                      <span class="mobile-category-name">{tab.label}</span>
+                      <span class="mobile-category-name">{$_(`settings.tabs.${tab.id}.label`)}</span>
                     </div>
                   </button>
                 {/each}
@@ -1383,8 +1362,8 @@
             {#if currentTabInfo}
               <header class="category-header">
                 <div class="category-header-text">
-                  <h1 class="category-title">{currentTabInfo.label}</h1>
-                  <p class="category-subtitle">{currentTabInfo.subtitle}</p>
+                  <h1 class="category-title">{$_(`settings.tabs.${currentTabInfo.id}.label`)}</h1>
+                  <p class="category-subtitle">{$_(`settings.tabs.${currentTabInfo.id}.subtitle`)}</p>
                 </div>
               </header>
             {/if}
@@ -1473,7 +1452,9 @@
             <h1 class="mobile-subpage-title">
               {showEqEditor
                 ? $_("settings.equalizer", { default: "Equalizer" })
-                : (visibleTabs.find((t) => t.id === mobileDetailTab)?.label ?? "")}
+                : mobileDetailTab
+                  ? $_(`settings.tabs.${mobileDetailTab}.label`)
+                  : ""}
             </h1>
           </div>
         {:else}
@@ -1605,8 +1586,8 @@
                         <Icon name={tab.icon} size={18} />
                       </div>
                       <div class="mobile-category-info">
-                        <span class="mobile-category-name">{tab.label}</span>
-                        <span class="mobile-category-sub">{tab.subtitle}</span>
+                        <span class="mobile-category-name">{$_(`settings.tabs.${tab.id}.label`)}</span>
+                        <span class="mobile-category-sub">{$_(`settings.tabs.${tab.id}.subtitle`)}</span>
                       </div>
                       <div class="mobile-category-chevron">
                         <Icon name="chevron-right" size={18} />

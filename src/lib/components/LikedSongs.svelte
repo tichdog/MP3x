@@ -412,19 +412,14 @@
     /* Header */
     .liked-header {
         display: flex;
-        flex-direction: column; /* Center alignment stack */
+        flex-direction: row;
         align-items: center;
-        text-align: center;
-        gap: var(--spacing-md);
-        padding: 64px var(--spacing-xl) 15px;
-        background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--accent-primary) 20%, transparent) 0%,
-            color-mix(in srgb, var(--accent-primary) 5%, transparent) 50%,
-            var(--bg-base) 100%
-        );
+        text-align: left;
+        gap: var(--spacing-lg);
+        padding: 64px 32px 16px;
+        background: var(--bg-base);
         flex-shrink: 0;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity var(--transition-fast);
         transform-origin: center top;
         z-index: 10;
         pointer-events: auto;
@@ -437,76 +432,63 @@
     }
 
     .liked-gradient-bg {
-        width: 130px;
-        height: 130px;
-        background: linear-gradient(135deg, #450af5, #c4efd9);
+        width: 112px;
+        height: 112px;
+        background: var(--accent-primary);
         border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-        color: white;
-        transition: transform var(--transition-normal);
-    }
-
-    .liked-songs-view:hover .liked-gradient-bg {
-        transform: scale(1.02);
+        color: var(--text-on-accent, #fff);
     }
 
     .liked-header-info {
         display: flex;
         flex-direction: column;
-        align-items: center; /* CENTERED */
+        align-items: flex-start;
         gap: var(--spacing-xs);
         padding-bottom: var(--spacing-sm);
     }
 
     .liked-label {
         font-size: var(--font-size-xs);
-        font-weight: var(--font-weight-bold);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
+        font-weight: var(--font-weight-medium);
         color: var(--text-secondary);
     }
 
     .liked-title {
-        font-size: 2.8rem;
-        font-weight: 900;
+        font-size: 2rem;
+        font-weight: 600;
         color: var(--text-primary);
         margin: 0;
         line-height: 1;
-        letter-spacing: -0.02em;
     }
 
     .liked-count-container {
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         width: 100%;
     }
 
     .liked-count {
         font-size: 0.9rem;
         font-weight: var(--font-weight-medium);
-        color: var(--text-primary);
-        margin-top: var(--spacing-sm);
+        color: var(--text-secondary);
+        margin-top: var(--spacing-xs);
         display: flex;
         align-items: center;
         gap: 4px;
     }
 
-    .liked-count::before {
-        content: "•";
-        color: var(--text-secondary);
-    }
 
     /* Controls */
     .liked-controls {
-        padding: var(--spacing-lg) var(--spacing-xl);
+        padding: 8px 32px 24px;
         background-color: var(--bg-base);
         flex-shrink: 0;
         display: flex;
-        justify-content: center; /* CENTERED */
+        justify-content: flex-start;
     }
 
     .controls-wrapper {
@@ -515,7 +497,7 @@
         gap: var(--spacing-lg);
         width: 100%;
         max-width: 1200px;
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .play-all-btn {
@@ -668,9 +650,6 @@
         color: var(--text-secondary);
     }
 
-    :global(html.layout-mobile) .liked-count::before {
-        display: none;
-    }
 
     :global(html.layout-mobile) .liked-title {
         font-size: 1.5rem;

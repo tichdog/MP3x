@@ -17,6 +17,7 @@
   import { playlists, albums, adjustPlaylistTrackCount } from "$lib/stores/library";
   import { addToast } from "$lib/stores/toast";
   import { wsStore } from "$lib/stores/websocket";
+  import { equalizer } from "$lib/stores/equalizer";
   import { goToArtistDetail, goToAlbumDetail } from "$lib/stores/view";
   import { registerBackHandler } from "$lib/stores/mobile";
   import { formatArtists } from "$lib/utils/artists";
@@ -324,11 +325,13 @@
       </button>
     </div>
 
-    <!-- Equalizer -->
+    <!-- Equalizer quick toggle -->
     <button
       type="button"
       class="sheet-item"
-      on:click={() => { showMobileMenu = false; dispatch('equalizer'); }}
+      class:active={$equalizer.enabled}
+      aria-pressed={$equalizer.enabled}
+      on:click={() => { equalizer.setEnabled(!$equalizer.enabled); showMobileMenu = false; }}
     >
       <Icon name="sliders" size={22} />
       <span>{$_('settings.equalizer')}</span>
@@ -462,6 +465,11 @@
   }
 
   .sheet-item.liked :global(svg) {
+    color: var(--accent-primary);
+  }
+
+  .sheet-item.active,
+  .sheet-item.active :global(svg) {
     color: var(--accent-primary);
   }
 

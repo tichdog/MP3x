@@ -688,12 +688,7 @@
         display: flex;
         gap: var(--spacing-lg);
         padding: calc(56px + var(--spacing-md)) var(--spacing-lg) var(--spacing-lg);
-        background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--hero-accent-color, var(--bg-surface)) 74%, var(--bg-surface) 26%) 0%,
-            color-mix(in srgb, var(--hero-accent-color, var(--bg-surface)) 36%, var(--bg-base) 64%) 58%,
-            var(--bg-base) 100%
-        );
+        background: var(--bg-base);
         overflow: hidden;
         transition: background 0.4s ease;
         flex-shrink: 0;
@@ -1057,7 +1052,7 @@
         border-radius: var(--radius-sm);
         overflow: hidden;
         flex-shrink: 0;
-        box-shadow: var(--shadow-lg);
+        box-shadow: none;
     }
 
     .album-cover img {
@@ -1092,13 +1087,13 @@
     .album-type {
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
-        text-transform: uppercase;
+        text-transform: none;
         color: var(--text-primary);
     }
 
     .album-title {
         font-size: 3rem;
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-semibold);
         line-height: 1.1;
         margin: var(--spacing-sm) 0;
         color: var(--text-primary);
@@ -1292,7 +1287,7 @@
         font-size: 0.65rem;
         color: var(--text-subdued);
         opacity: 0.45;
-        text-transform: uppercase;
+        text-transform: none;
         letter-spacing: 1px;
         margin-left: auto;
     }

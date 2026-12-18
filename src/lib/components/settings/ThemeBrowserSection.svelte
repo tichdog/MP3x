@@ -2,7 +2,6 @@
   import { createEventDispatcher } from "svelte";
   import Icon from "$lib/components/Icon.svelte";
   import { theme, parseSkinPackage } from "$lib/stores/theme";
-  import { browser } from "$app/environment";
   import { isTauri, saveLocalSkin } from "$lib/api/tauri";
   import { refreshLocalSkins } from "$lib/stores/skins";
   import { _ } from "svelte-i18n";
@@ -97,19 +96,6 @@
     }
   }
 
-  async function openSubmit() {
-    if (!browser) return;
-    const url = 'https://dupitydumb.github.io/audion-theme/submit.html';
-    if (isTauri()) {
-      try {
-        const { openUrl } = await import('@tauri-apps/plugin-opener');
-        await openUrl(url);
-        return;
-      } catch {}
-    }
-    window.open(url, '_blank');
-  }
-
   // Auto-load when section opens
   $: if (open && state === 'idle') loadThemes();
 </script>
@@ -128,9 +114,6 @@
           Loading community skins…
         {/if}
       </span>
-      <button class="btn-submit" on:click={openSubmit}>
-        {$_('settings.submitTheme', { default: 'Submit a theme' })}
-      </button>
     </div>
 
     {#if state === 'loading'}
@@ -242,9 +225,6 @@
               Loading community skins…
             {/if}
           </span>
-          <button class="btn-submit" on:click={openSubmit}>
-            {$_('settings.submitTheme', { default: 'Submit a theme' })}
-          </button>
         </div>
 
         {#if state === 'loading'}

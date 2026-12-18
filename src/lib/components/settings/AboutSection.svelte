@@ -3,15 +3,12 @@
   import { supportsOta, otaState, otaEnabled, setOtaEnabled, startOtaDownload, installOtaNow, deferOtaInstallToClose, skipOtaVersion, type PendingUpdateNotes } from "$lib/stores/otaUpdate";
   import { updates } from "$lib/stores/updates";
   import UpdatePopup from "../UpdatePopup.svelte";
-  import { appSettings } from "$lib/stores/settings";
   import { slide } from "svelte/transition";
   import { createEventDispatcher, onDestroy } from "svelte";
   import Icon from "$lib/components/Icon.svelte";
   import SettingToggle from "./SettingToggle.svelte";
   import { exportLogFile } from "$lib/api/tauri";
   import { formatAppVersionLabel } from "$lib/version";
-  import { openSubscribePortal } from "$lib/stores/sync";
-  import { addToast } from "$lib/stores/toast";
 
   export let open: boolean = true;
   const dispatch = createEventDispatcher();
@@ -23,20 +20,8 @@
   let exportingLogs = false;
   let logExportMessage = "";
   let logExportSuccess = false;
-  let openingSupportPortal = false;
   let copiedVersion = false;
 
-  async function handleOpenSupportPortal() {
-    if (openingSupportPortal) return;
-    openingSupportPortal = true;
-    try {
-      await openSubscribePortal();
-    } catch (err) {
-      addToast(String(err), "error");
-    } finally {
-      openingSupportPortal = false;
-    }
-  }
   let copyTimer: ReturnType<typeof setTimeout> | null = null;
   onDestroy(() => {
     if (copyTimer) {
@@ -194,124 +179,6 @@
         {/if}
       </div>
 
-      <!-- Single Consolidated Support & Community Section -->
-      <div class="settings-card support-card-premium" id="setting-support-audion" style="margin-top: var(--spacing-md);">
-        <div class="premium-card-badge">{$_('settings.support', { default: 'Support' })}</div>
-        <div class="support-content">
-          <div class="support-text">
-            <h3 class="support-title">{$_('settings.supportAudion', { default: 'Support Audion Development' })}</h3>
-            <p class="support-description">
-              {$_('settings.supportDesc', { default: 'Audion is built with care as open software. Your support helps cover server infrastructure, lyrics APIs, and active development.' })}
-            </p>
-          </div>
-          <div class="support-icon-large">
-            <Icon name="heart" size={32} />
-          </div>
-        </div>
-
-        <div class="support-grid">
-          <button
-            type="button"
-            class="support-platform-card polar"
-            disabled={openingSupportPortal}
-            on:click={handleOpenSupportPortal}
-          >
-            <span class="platform-name">{$_('settings.polarTitle', { default: 'Web Checkout (Polar)' })}</span>
-            <span class="platform-tag">{$_('settings.polarTag', { default: 'Monthly, Yearly, or One-Time Donation' })}</span>
-          </button>
-          <a
-            href="https://ko-fi.com/N4N5UMNR1"
-            target="_blank"
-            rel="noreferrer"
-            class="support-platform-card kofi"
-          >
-            <span class="platform-name">Ko-fi</span>
-            <span class="platform-tag">{$_('settings.kofiTag', { default: 'One-time & Membership' })}</span>
-          </a>
-          <a
-            href="https://www.patreon.com/AudionPlayer"
-            target="_blank"
-            rel="noreferrer"
-            class="support-platform-card patreon"
-          >
-            <span class="platform-name">Patreon</span>
-            <span class="platform-tag">{$_('settings.patreonTag', { default: 'Supporter Benefits' })}</span>
-          </a>
-        </div>
-
-        <div class="divider"></div>
-
-        <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.playerBarButtons', { default: 'Player Bar Buttons' })}</span>
-        <span class="setting-description">{$_('settings.playerBarButtonsDesc', { default: 'Toggle quick access community and support buttons shown in the player bar' })}</span>
-
-        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 12px;">
-          <div class="toggle-container compact-toggle">
-            <div class="toggle-info">
-              <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.kofiButton', { default: 'Ko-fi button' })}</span>
-            </div>
-            <SettingToggle
-              checked={$appSettings.showKofi}
-              label={$_('settings.toggleKofiButton', { default: 'Toggle Ko-fi Button' })}
-              on:change={(e) => appSettings.setShowKofi(e.detail)}
-            />
-          </div>
-
-          <div class="toggle-container compact-toggle">
-            <div class="toggle-info">
-              <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.patreonButton', { default: 'Patreon button' })}</span>
-            </div>
-            <SettingToggle
-              checked={$appSettings.showPatreon}
-              label={$_('settings.togglePatreonButton', { default: 'Toggle Patreon Button' })}
-              on:change={(e) => appSettings.setShowPatreon(e.detail)}
-            />
-          </div>
-
-          <div class="toggle-container compact-toggle">
-            <div class="toggle-info">
-              <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.discordButton', { default: 'Discord button' })}</span>
-            </div>
-            <SettingToggle
-              checked={$appSettings.showDiscord}
-              label={$_('settings.toggleDiscordButton', { default: 'Toggle Discord Button' })}
-              on:change={(e) => appSettings.setShowDiscord(e.detail)}
-            />
-          </div>
-
-          <div class="toggle-container compact-toggle">
-            <div class="toggle-info">
-              <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.resonateButton', { default: 'Resonate button' })}</span>
-            </div>
-            <SettingToggle
-              checked={$appSettings.showResonate}
-              label={$_('settings.toggleResonateButton', { default: 'Toggle Resonate Button' })}
-              on:change={(e) => appSettings.setShowResonate(e.detail)}
-            />
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <span class="setting-title" style="font-size: 0.875rem;">{$_('settings.communityLinks', { default: 'Community & Resources' })}</span>
-        <div class="support-links-row" style="margin-top: 8px; gap: 8px;">
-          <a href="https://discord.gg/27XRVQsBd9" target="_blank" rel="noreferrer" class="btn-outline-compact">
-            <Icon name="message-circle" size={13} />
-            <span>{$_('settings.openDiscord', { default: 'Discord Server' })}</span>
-          </a>
-          <a href="https://resonate.audionplayer.com?ref=audion" target="_blank" rel="noreferrer" class="btn-outline-compact">
-            <Icon name="radio" size={13} />
-            <span>{$_('settings.openResonate', { default: 'Resonate Playlists' })}</span>
-          </a>
-          <a href="https://github.com/dupitydumb/Audion" target="_blank" rel="noreferrer" class="btn-outline-compact">
-            <Icon name="github" size={13} />
-            <span>{$_('settings.openGithub', { default: 'GitHub & Issues' })}</span>
-          </a>
-          <a href="https://github.com/dupitydumb/audion-server-docker" target="_blank" rel="noreferrer" class="btn-outline-compact">
-            <Icon name="server" size={13} />
-            <span>{$_('settings.dockerSetupGuide', { default: 'Docker Server' })}</span>
-          </a>
-        </div>
-      </div>
     </div>
 </section>
 

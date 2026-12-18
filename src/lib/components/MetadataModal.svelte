@@ -1,6 +1,8 @@
 <script lang="ts">
     import { onMount, onDestroy } from "svelte";
-    import { _ } from "svelte-i18n";
+    import { _, isLoading } from "svelte-i18n";
+    import { invoke } from "@tauri-apps/api/core";
+    import { loadLibrary } from "$lib/stores/library";
     import { isMobile, registerBackHandler } from "$lib/stores/mobile";
     import {
         modalBackdropTransition,
@@ -15,6 +17,87 @@
 
     export let track: Track;
     export let onClose: () => void;
+
+    let editing = false;
+    let saving = false;
+    let error = "";
+    let title = track.title ?? "";
+    let artist = track.artist ?? "";
+    let album = track.album ?? "";
+    const fieldNames = ["AlbumArtist", "Genre", "Year", "TrackNumber", "TrackTotal", "DiscNumber", "DiscTotal", "Composer", "Comment", "Bpm", "Isrc", "Language", "Label", "CatalogNumber", "CopyrightMessage", "ContentGroup", "Lyrics"];
+    let fields: Record<string, string> = {};
+    let initialFields: Record<string, string> = {};
+    let cover: string | null = null;
+    let coverPreview = "";
+    let removeCover = false;
+    const numericFields = ["TrackNumber", "TrackTotal", "DiscNumber", "DiscTotal", "Year", "Bpm"];
+
+    function describeSaveError(value: unknown): string {
+        const message = String(value);
+        const numeric = message.match(/^(\w+) must be a non-negative number$/);
+        if (numeric) return $_('metadata.errors.numeric', { values: { field: translatedKey(numeric[1]) } });
+        const unsupported = message.match(/^(\w+) is not supported by this audio format$/);
+        if (unsupported) return $_('metadata.errors.unsupported', { values: { field: translatedKey(unsupported[1]) } });
+        const known: Record<string, string> = {
+            'Track not found': 'notFound',
+            'Only local files with direct filesystem access can be edited': 'localOnly',
+            'Title, artist and album must not be empty': 'required',
+            'These tags match another track in the library': 'duplicate',
+            'Cannot create tag for this format': 'format',
+            'Cover image exceeds 10 MB': 'coverSize',
+            'Invalid cover image': 'invalidCover',
+            'Cover must be a JPEG or PNG image': 'coverFormat',
+        };
+        if (known[message]) return $_(`metadata.errors.${known[message]}`);
+        if (message.startsWith('Tags were saved, but')) return $_('metadata.errors.savedButRefreshFailed');
+        return $_('metadata.errors.saveFailed');
+    }
+
+    function startEditing() {
+        fields = Object.fromEntries(fieldNames.map(key => [key, metadata?.[key] ?? (key === "Lyrics" ? metadata?.UnsyncLyrics : "") ?? ""]));
+        initialFields = { ...fields };
+        editing = true;
+    }
+
+    function selectCover(event: Event) {
+        const selected = (event.currentTarget as HTMLInputElement).files?.[0];
+        if (!selected) return;
+        if (selected.size > 10 * 1024 * 1024 || !["image/jpeg", "image/png"].includes(selected.type)) {
+            error = $_('metadata.invalidCover');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            coverPreview = String(reader.result);
+            cover = coverPreview.split(",")[1];
+            removeCover = false;
+            error = "";
+        };
+        reader.readAsDataURL(selected);
+    }
+
+    async function saveTags() {
+        saving = true;
+        error = "";
+        try {
+            const changedFields = Object.fromEntries(Object.entries(fields).filter(([key, value]) => value !== initialFields[key]));
+            for (const key of numericFields) {
+                const value = changedFields[key]?.trim();
+                if (value && (!/^\d+$/.test(value) || Number(value) > 4294967295)) {
+                    error = $_('metadata.errors.numeric', { values: { field: translatedKey(key) } });
+                    return;
+                }
+            }
+            await invoke("edit_track_tags", { trackId: track.id, tags: { title, artist, album, fields: changedFields, cover: removeCover ? null : cover, remove_cover: removeCover } });
+            await loadLibrary();
+            onClose();
+        } catch (e) {
+            console.error('[Metadata editor] Save failed:', e);
+            error = describeSaveError(e);
+        } finally {
+            saving = false;
+        }
+    }
 
     let unregisterBackHandler: (() => void) | null = null;
     let copiedPath = false;
@@ -84,6 +167,13 @@
 
     function formatKey(key: string): string {
         return KEY_LABELS[key] ?? key.replace(/([A-Z])/g, " $1").trim();
+    }
+
+    function translatedKey(key: string): string {
+        const id = `metadata.field.${key}`;
+        if ($isLoading) return formatKey(key);
+        const result = $_(id, { default: formatKey(key) });
+        return result === id ? formatKey(key) : result;
     }
 
     function handleBackdropClick(e: MouseEvent) {
@@ -159,6 +249,29 @@
         </header>
 
         <div class="modal-body">
+            {#if !editing}
+                <button class="edit-button" on:click={startEditing}>{$_('metadata.editTags')}</button>
+            {:else}
+                <form class="tag-form" on:submit|preventDefault={saveTags}>
+                    <label>{$_('metadata.editTitle')}<input bind:value={title} required maxlength="512" /></label>
+                    <label>{$_('metadata.editArtist')}<input bind:value={artist} required maxlength="512" /></label>
+                    <label>{$_('metadata.editAlbum')}<input bind:value={album} required maxlength="512" /></label>
+                    {#each fieldNames as key}
+                        <label>{translatedKey(key)}
+                            {#if key === "Lyrics"}<textarea bind:value={fields[key]} rows="5"></textarea>
+                            {:else}<input bind:value={fields[key]} maxlength="512" inputmode={numericFields.includes(key) ? 'numeric' : 'text'} />{/if}
+                        </label>
+                    {/each}
+                    <label>{$_('metadata.coverLabel')}<input type="file" accept="image/jpeg,image/png" on:change={selectCover} /></label>
+                    {#if coverPreview && !removeCover}<img class="cover-preview" src={coverPreview} alt={$_('metadata.coverLabel')} />{/if}
+                    <label class="cover-remove"><input type="checkbox" bind:checked={removeCover} /> {$_('metadata.removeCover')}</label>
+                    {#if error}<p role="alert">{error}</p>{/if}
+                    <div class="tag-actions">
+                        <button type="button" disabled={saving} on:click={() => editing = false}>{$_('metadata.cancelEdit')}</button>
+                        <button type="submit" disabled={saving}>{$_('metadata.saveTags')}</button>
+                    </div>
+                </form>
+            {/if}
             <!-- Core info always shown -->
             {#if track.date_added || track.path}
                 <section class="metadata-section">
@@ -201,9 +314,7 @@
                         {#each Object.entries(metadata) as [key, value]}
                             {#if value && key !== "Lyrics"}
                                 <div class="metadata-row">
-                                    <span class="meta-key"
-                                        >{$_(`metadata.field.${key}`, { default: formatKey(key) })}</span
-                                    >
+                                    <span class="meta-key">{translatedKey(key)}</span>
                                     <span class="meta-value">{value}</span>
                                 </div>
                             {/if}
@@ -228,6 +339,14 @@
 </div>
 
 <style>
+    .tag-form { display: grid; gap: 0.75rem; }
+    .tag-form label { display: grid; gap: 0.3rem; color: var(--text-secondary); font-size: 0.85rem; }
+    .tag-form input, .tag-form textarea { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.65rem; }
+    .tag-form .cover-remove { display: flex; align-items: center; }
+    .cover-preview { width: 100px; height: 100px; object-fit: cover; }
+    .edit-button, .tag-actions button { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.6rem 1rem; cursor: pointer; }
+    .edit-button { align-self: flex-start; }
+    .tag-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
     .modal-backdrop {
         position: fixed;
         inset: 0;

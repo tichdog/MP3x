@@ -189,11 +189,7 @@
         width: 100%;
         height: calc(var(--mobile-nav-height, 64px) + var(--safe-area-bottom, 0px));
         background-color: var(--bg-base);
-        background: color-mix(in srgb, var(--bg-base) 88%, transparent);
-        backdrop-filter: blur(28px) saturate(190%);
-        -webkit-backdrop-filter: blur(28px) saturate(190%);
-        border-top: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-md);
+        border-top: 1px solid var(--border-color);
         display: flex;
         justify-content: stretch;
         align-items: flex-start;
@@ -315,10 +311,10 @@
         text-align: center;
         font-size: var(--font-size-xs, 12px);
         font-weight: var(--font-weight-medium);
-        gap: 3px;
+        gap: 4px;
         padding: 4px 6px;
         border-radius: var(--radius-sm);
-        transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), color 150ms ease;
+        transition: color var(--transition-fast);
         background: none;
         border: none;
         cursor: pointer;
@@ -342,7 +338,7 @@
     }
 
     .nav-item:active {
-        transform: scale(0.90);
+        opacity: 0.75;
     }
 
     .nav-item.active {

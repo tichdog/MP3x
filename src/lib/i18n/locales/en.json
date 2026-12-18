@@ -841,7 +841,62 @@
     "logsCleared": "Console logs cleared",
     "logsCopied": "Logs copied to clipboard",
     "logsNothingToCopy": "No logs to copy",
-    "serverScanStarted": "Server library scan started"
+    "serverScanStarted": "Server library scan started",
+    "tabs": {
+      "general": {
+        "label": "General",
+        "subtitle": "Startup, language & shortcuts"
+      },
+      "sound": {
+        "label": "Sound",
+        "subtitle": "Audio driver, equalizer & replay gain"
+      },
+      "playback": {
+        "label": "Playback",
+        "subtitle": "Autoplay & lyrics settings"
+      },
+      "extensions": {
+        "label": "Extensions",
+        "subtitle": "Stream providers, metadata & lyrics services"
+      },
+      "library": {
+        "label": "Library",
+        "subtitle": "Music folders, covers & Subsonic"
+      },
+      "appearance": {
+        "label": "Appearance",
+        "subtitle": "Display mode, accent colors, wallpaper & animations"
+      },
+      "skins": {
+        "label": "Skins",
+        "subtitle": "Installed skins, themes & custom CSS"
+      },
+      "account": {
+        "label": "Account",
+        "subtitle": "Cloud profile, sync & scrobbling"
+      },
+      "privacy": {
+        "label": "Privacy & Data",
+        "subtitle": "Remote control & database tools"
+      },
+      "about": {
+        "label": "About",
+        "subtitle": "Version info and updates"
+      },
+      "logs": {
+        "label": "Logs",
+        "subtitle": "Console output, errors & backend diagnostics"
+      }
+    },
+    "exclusiveMode": "Exclusive DAC Mode",
+    "exclusiveDesc": "Uses the output device exclusively. EQ, limiter, ReplayGain, crossfade and automix are disabled; software volume remains available. Other apps cannot use the device.",
+    "exclusiveUnsupported": "Not supported on this platform.",
+    "exclusiveRequiresNative": "Requires a native audio driver.",
+    "exclusiveError": "The device refused exclusive access. Shared output remains active.",
+    "skipSilence": "Skip silence",
+    "skipSilenceDesc": "Trim silence at the beginning and end of tracks while preserving pauses within a song.",
+    "automix": "Automix bass handoff",
+    "automixDesc": "Switch low frequencies during crossfades to prevent overlapping bass."
   },
   "updatePopup": {
     "restartToUpdate": "Restart to update",
@@ -1156,7 +1211,56 @@
     "fileInfo": "File Info",
     "format": "Format",
     "noMetadata": "No additional metadata available.",
-    "path": "Path"
+    "path": "Path",
+    "errors": {
+      "numeric": "“{field}” must be an integer from 0 to 4294967295 or left empty.",
+      "unsupported": "“{field}” is not supported by this file format.",
+      "notFound": "The track was not found in the library.",
+      "localOnly": "Only local files with direct access can be edited.",
+      "required": "Enter a title, artist and album.",
+      "duplicate": "A track with these tags already exists in the library.",
+      "format": "Could not create tags for this format.",
+      "coverSize": "The cover exceeds 10 MB.",
+      "invalidCover": "Could not read the cover image.",
+      "coverFormat": "Choose a JPEG or PNG image.",
+      "savedButRefreshFailed": "Tags were saved, but the library could not be updated. Rescan your library.",
+      "saveFailed": "Could not save tags. Check the file and write permissions."
+    },
+    "field": {
+      "TrackTitle": "Title",
+      "TrackArtist": "Artist",
+      "AlbumTitle": "Album",
+      "AlbumArtist": "Album artist",
+      "Composer": "Composer",
+      "Genre": "Genre",
+      "TrackNumber": "Track number",
+      "TrackTotal": "Total tracks",
+      "DiscNumber": "Disc number",
+      "DiscTotal": "Total discs",
+      "Year": "Year",
+      "Bpm": "BPM",
+      "Isrc": "ISRC",
+      "Label": "Label",
+      "CatalogNumber": "Catalog number",
+      "Comment": "Comment",
+      "Lyrics": "Lyrics",
+      "UnsyncLyrics": "Lyrics",
+      "Conductor": "Conductor",
+      "Language": "Language",
+      "Publisher": "Publisher",
+      "EncoderSettings": "Encoder settings",
+      "CopyrightMessage": "Copyright",
+      "ContentGroup": "Grouping"
+    },
+    "coverLabel": "Cover image (JPEG or PNG)",
+    "removeCover": "Remove embedded cover",
+    "invalidCover": "Choose a JPEG or PNG image up to 10 MB.",
+    "editTags": "Edit tags",
+    "editTitle": "Title",
+    "editArtist": "Artist",
+    "editAlbum": "Album",
+    "cancelEdit": "Cancel",
+    "saveTags": "Save"
   },
   "nav": {
     "actions": "Actions",

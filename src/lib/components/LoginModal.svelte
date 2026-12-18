@@ -595,10 +595,6 @@
                                         <span>{$_('auth.selfHostingGuide')}</span>
                                     </div>
                                     <p class="docker-info-text">{$_('auth.selfHostingGuideDesc')}</p>
-                                    <a href="https://github.com/dupitydumb/audion-server-docker" target="_blank" rel="noreferrer" class="docker-info-link">
-                                        github.com/dupitydumb/audion-server-docker
-                                        <Icon name="external-link" size={12} />
-                                    </a>
                                 </div>
 
                                 <div class="form-actions">

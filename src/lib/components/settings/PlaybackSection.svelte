@@ -154,14 +154,14 @@
     {#if isNativeSelected}
       <SettingRow
         id="setting-skip-silence"
-        label="Skip Silence"
-        description="Automatically trims dead-air intro and outro silence (< -60 dBFS RMS) while preserving artistic mid-song pauses."
+        label={$_('settings.skipSilence')}
+        description={$_('settings.skipSilenceDesc')}
         disabled={dspBypassedByExclusive}
         disabledReason="Bypassed while Exclusive DAC Mode is active (bit-perfect)"
       >
         <SettingToggle
           checked={$appSettings.skipSilence}
-          label="Toggle Skip Silence"
+          label={$_('settings.skipSilence')}
           disabled={dspBypassedByExclusive}
           on:change={(e) => appSettings.setSkipSilence(e.detail)}
         />
@@ -169,8 +169,8 @@
 
       <SettingRow
         id="setting-automix"
-        label="Automix (Smart Bass Handoff)"
-        description="Swaps sub-bass (< 150 Hz) at the midpoint to prevent muddy low-end clash during crossfades."
+        label={$_('settings.automix')}
+        description={$_('settings.automixDesc')}
         disabled={dspBypassedByExclusive || $appSettings.crossfadeSeconds === 0}
         disabledReason={dspBypassedByExclusive
           ? 'Bypassed while Exclusive DAC Mode is active (bit-perfect)'
@@ -178,7 +178,7 @@
       >
         <SettingToggle
           checked={$appSettings.automixEnabled}
-          label="Toggle Automix Bass Handoff"
+          label={$_('settings.automix')}
           disabled={dspBypassedByExclusive || $appSettings.crossfadeSeconds === 0}
           on:change={(e) => appSettings.setAutomix(e.detail)}
         />
